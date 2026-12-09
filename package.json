@@ -1,0 +1,13 @@
+{
+  "name": "bedrock-agent-lambda-nodejs",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "invoke": "node scripts/invoke-agent.mjs"
+  },
+  "dependencies": {
+    "@aws-sdk/client-bedrock-agent-runtime": "*",
+    "dotenv": "*"
+  }
+}
