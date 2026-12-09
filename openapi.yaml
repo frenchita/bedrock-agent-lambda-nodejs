@@ -1,0 +1,61 @@
+openapi: 3.0.1
+info:
+  title: TodosActions
+  version: '1.0.0'
+paths:
+  /addTodo:
+    post:
+      operationId: addTodo
+      summary: Add a todo item
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                title:
+                  type: string
+                  description: Todo title
+                priority:
+                  type: integer
+                  description: Priority 1 (low) to 5 (high)
+              required:
+                - title
+      responses:
+        '200':
+          description: Added
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  title:
+                    type: string
+                  priority:
+                    type: integer
+  /listTodos:
+    get:
+      operationId: listTodos
+      summary: List todos
+      responses:
+        '200':
+          description: List
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        title:
+                          type: string
+                        priority:
+                          type: integer
